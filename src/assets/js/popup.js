@@ -22,6 +22,42 @@
       const lang_set = document.getElementById("lang_set");
 
 
+      // Typing challenge: guards every action that would bring Reels back
+      const challenge = document.getElementById("challenge");
+      const challenge_text = challenge.querySelector("p").textContent;
+      const challenge_input = challenge.querySelector("textarea");
+      let guardedControl = null;
+      let challengePassed = false;
+
+      document.addEventListener("click", (event) => {
+        const reels = container.querySelector('input[name="disable_reels"]');
+        const unblocksReels =
+          event.target === reels
+            ? !reels.checked
+            : event.target.dataset.action === "disabled" && reels.checked && !document.body.classList.contains("disabled");
+        if (!unblocksReels || challengePassed) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+        guardedControl = event.target;
+        challenge_input.value = "";
+        challenge_input.classList.remove("wrong");
+        challenge.showModal();
+      }, true);
+
+      challenge_input.addEventListener("beforeinput", (event) => {
+        if (["insertFromPaste", "insertFromDrop"].includes(event.inputType)) event.preventDefault();
+      });
+
+      challenge_input.addEventListener("input", () => {
+        challenge_input.classList.toggle("wrong", !challenge_text.startsWith(challenge_input.value));
+        if (challenge_input.value !== challenge_text) return;
+        challenge.close();
+        challengePassed = true;
+        guardedControl.click();
+        challengePassed = false;
+      });
+
       // Disable stories logic
       function disableStories(state) {
         const mp_item = container.querySelector('input[name="mp_disable_stories"]');
