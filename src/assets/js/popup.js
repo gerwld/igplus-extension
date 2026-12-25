@@ -22,7 +22,9 @@
       const lang_set = document.getElementById("lang_set");
 
 
-      // Typing challenge: guards every action that would bring Reels back
+      // Typing challenge: when enabled, guards every change that loosens a restriction, including turning itself off
+      const COSMETIC_OPTIONS = ["counters_gray", "grayscale", "square_shaped"];
+      const challenge_toggle = container.querySelector('input[name="typing_challenge"]');
       const challenge = document.getElementById("challenge");
       const challenge_text = challenge.querySelector("p").textContent;
       const challenge_input = challenge.querySelector("textarea");
@@ -30,16 +32,17 @@
       let challengePassed = false;
 
       document.addEventListener("click", (event) => {
-        const reels = container.querySelector('input[name="disable_reels"]');
-        const unblocksReels =
-          event.target === reels
-            ? !reels.checked
-            : event.target.dataset.action === "disabled" && reels.checked && !document.body.classList.contains("disabled");
-        if (!unblocksReels || challengePassed) return;
+        const { target } = event;
+        const enabled = challenge_toggle.checked || target === challenge_toggle;
+        const loosens =
+          target.type === "checkbox"
+            ? !target.checked && !COSMETIC_OPTIONS.includes(target.name)
+            : target.dataset.action === "disabled" && !document.body.classList.contains("disabled");
+        if (!enabled || !loosens || challengePassed) return;
 
         event.preventDefault();
         event.stopPropagation();
-        guardedControl = event.target;
+        guardedControl = target;
         challenge_input.value = "";
         challenge_input.classList.remove("wrong");
         challenge.showModal();

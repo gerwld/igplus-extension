@@ -190,5 +190,8 @@
   },
   "mi_18": {
     "message": "Hide Also from Meta Button"
+  },
+  "mi_20": {
+    "message": "Require typing to unblock"
   }
 }

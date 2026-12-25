@@ -20,7 +20,7 @@
 ## Features  
 
 - **Hide Reels and Explore:** Hide Reels section and videos, as well as the Explore page to have more control over your Instagram feed.
-- **Typing Challenge:** Unblocking Reels requires typing out a paragraph first, so it is never a one-click impulse.
+- **Typing Challenge:** Optionally require typing out a paragraph before anything can be unblocked.
 - **Hide Stories:** Hide the Stories section from the main page, or disable Stories everywhere for a cleaner and distraction-free interface.
 - **Aside Count Labels:** Make the count labels in the aside section appear in gray or hide them completely.
 - **Font Selection:** Choose from a variety of fonts to customize the appearance of Instagram to your liking.
