@@ -551,6 +551,54 @@ body.disabled #l3_settings {
   display: none;
 }
 
+#challenge {
+  box-sizing: border-box;
+  width: 540px;
+  padding: 15px;
+  border: var(--main-border);
+  border-radius: 8px;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+#challenge::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+#challenge p {
+  margin: 10px 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  user-select: none;
+}
+
+#challenge textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: var(--sec-border);
+  border-radius: 5px;
+  outline: none;
+  resize: none;
+  background-color: var(--background-contrast);
+  color: inherit;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+#challenge textarea.wrong {
+  border-color: #f44336;
+}
+
+#challenge button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--color-active);
+  color: #fff;
+}
+
 .group {
   flex: 1;
 }
